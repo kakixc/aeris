@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#164cb1">
+  <title>Aeris — ИИ-агенты для автоматизации работы с почтой</title>
+  <meta name="description" content="Посмотрите, как Aeris превращает входящие письма в задачи для продаж, поддержки и бухгалтерии. Интерактивный портфолио-проект.">
+  <link rel="icon" href="assets/aeris.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="flight.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 42 36"><path fill="currentColor" stroke="none" d="M0 33 20 3h7L13 33zm16 0L28 6l3 11-7 16zm11 0 5-12 9 12z"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="letter" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4.7a2 2 0 0 1 3-1.74l12.4 7.3a2 2 0 0 1 0 3.48L8 21.04a2 2 0 0 1-3-1.74z"/></symbol>
+  </svg>
+  <main>
+    <section class="hero" id="home" aria-labelledby="headline">
+      <div class="scene" aria-hidden="true">
+        <img class="sky" src="assets/sky.webp" alt="" fetchpriority="high">
+        <img class="land range" src="assets/range.webp" alt="">
+        <img class="land meadow" src="assets/meadow.webp" alt="">
+        <img class="land grass" src="assets/grass.webp" alt="">
+        <div class="flight">
+          <svg class="trail" viewBox="0 0 1000 520" fill="none">
+            <path d="M-18 518C120 462 471 329 396 203C329 87 221 239 328 289C424 334 543 255 628 143"/>
+          </svg>
+          <canvas id="plane" width="1200" height="800"></canvas>
+        </div>
+      </div>
+      <header class="wrap">
+        <a class="brand" href="#home" aria-label="Aeris — главная"><svg><use href="#mark"/></svg>Aeris</a>
+        <nav id="nav" aria-label="Навигация">
+          <a href="#demo">Сценарии</a><a href="#integrations">Интеграции</a><a href="#pricing">Тарифы</a><a href="#faq">Вопросы</a>
+        </nav>
+        <a class="button outline" href="#pricing">Подобрать тариф <svg><use href="#out"/></svg></a>
+        <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+      </header>
+      <div class="wrap intro">
+        <h1 id="headline">Рутина на<br>автопилоте</h1>
+        <p>ИИ-агенты Aeris разбирают письма, создают задачи и&nbsp;готовят ответы клиентам</p>
+        <a class="button primary" href="#demo"><svg><use href="#play"/></svg>Запустить демо</a>
+      </div>
+      <div class="wrap controls">
+        <a href="#demo"><span class="down"><svg><use href="#arrow"/></svg></span>Как это работает</a>
+        <button id="motion" role="switch" aria-checked="true" aria-label="3D-эффекты">3D-эффекты<span class="switch"></span></button>
+      </div>
+    </section>
+    <section id="demo" class="wrap block">
+      <h2>Из письма в задачу</h2>
+      <div class="demo-layout">
+        <div>
+          <p class="lead">Выберите отдел и посмотрите, что сделает агент с входящим письмом</p>
+          <div class="options" role="group" aria-label="Выберите отдел">
+            <button aria-pressed="true">Продажи<svg><use href="#arrow"/></svg></button>
+            <button aria-pressed="false">Поддержка<svg><use href="#arrow"/></svg></button>
+            <button aria-pressed="false">Бухгалтерия<svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="workspace">
+          <div class="inbox"><svg><use href="#letter"/></svg>Входящие <span>Демо</span></div>
+          <article id="example" aria-live="polite">
+            <h3 id="subject"></h3><p id="email"></p>
+            <div class="task"><svg><use href="#check"/></svg><div><span id="assigned"></span><strong id="action"></strong></div></div>
+            <label for="reply">Черновик ответа</label>
+            <textarea rows="3" id="reply"></textarea>
+          </article>
+          <button class="button dark" id="copy">Скопировать ответ</button><span class="copy-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block" id="integrations">
+      <h2>Куда попадёт задача</h2>
+      <p class="lead">Выберите почту и сервис, в котором ваша команда работает с обращениями</p>
+      <div class="connections">
+        <div class="systems" role="group" aria-label="Почтовый сервис">
+          <button aria-pressed="true" data-in="Яндекс Почте">Яндекс Почта</button>
+          <button aria-pressed="false">Gmail</button><button aria-pressed="false">Outlook</button>
+        </div>
+        <div class="routing" aria-hidden="true"><span></span><svg><use href="#mark"/></svg><span></span></div>
+        <div class="systems" role="group" aria-label="Система для задач">
+          <button aria-pressed="true">Битрикс24</button><button aria-pressed="false">amoCRM</button>
+          <button aria-pressed="false" data-in="Яндекс Трекере">Яндекс Трекер</button>
+        </div>
+      </div>
+      <p class="route-info" aria-live="polite"></p>
+    </section>
+    <section class="plans" id="pricing">
+      <div class="wrap block">
+        <h2>Сколько писем<br>получает команда?</h2>
+        <div class="calculator">
+          <div class="volume">
+            <label for="count">Писем в месяц</label>
+            <output id="quantity" for="count"></output>
+            <input id="count" type="range" min="100" max="20000" step="100" value="2000">
+            <div class="ticks"><span>100</span><span>20 000</span></div>
+            <button id="annual" role="switch" aria-checked="false"><span class="switch"></span>Оплата за год <span>−20%</span></button>
+          </div>
+          <div class="quote" aria-live="polite">
+            <h3 id="plan"></h3><p id="limit"></p>
+            <strong id="price"></strong><p id="total"></p>
+            <button class="button dark" id="download">Скачать расчёт <svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block" id="faq">
+      <h2>Вопросы об Aeris</h2>
+      <details><summary>Кто отправляет ответ клиенту?<svg><use href="#plus"/></svg></summary><p>Агент сохраняет черновик. Сотрудник проверяет детали, правит текст и сам нажимает «Отправить» в почте.</p></details>
+      <details><summary>Если в письме нет нужных данных?<svg><use href="#plus"/></svg></summary><p>Агент помечает задачу для проверки и предлагает уточняющий вопрос. Например, если клиент просит вернуть товар, но не указал номер заказа, агент попросит его в черновике.</p></details>
+      <details><summary>Как учитываются письма в тарифе?<svg><use href="#plus"/></svg></summary><p>Каждое обработанное входящее письмо расходует одну единицу лимита. Создание задачи и черновика уже входит в стоимость. Лимит обновляется каждый месяц, в том числе при оплате за год.</p></details>
+      <details><summary>Можно попробовать на своей почте?<svg><use href="#plus"/></svg></summary><p>В этом портфолио доступно три демонстрационных письма. Можно менять текст ответов и копировать их. Подключение реального ящика и отправка писем отключены.</p></details>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#home"><svg><use href="#mark"/></svg>Aeris</a>
+      <span>Портфолио-проект о вымышленной компании</span>
+      <a href="#home">Наверх <svg><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
